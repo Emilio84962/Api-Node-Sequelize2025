@@ -20,6 +20,7 @@ const handleServiceError = (res, error, defaultMessage)=>{
     return internalServerErrorResponse(res, defaultMessage)
 };
 
+//eslint-disable-next-line no-unused-vars
 const getUsuariosList = async(req=request, res=response)=>{
     try {
         const users =await usuariosService.list();
@@ -77,5 +78,18 @@ const updateUsuario = async (req= request, res=response)=>{
     }
 };
 
+const deleteUsuario = async (req=request, res=response) =>{
+    const id = req.params.id;
+    try {
+        await usuariosService.delete(id);
+    } catch (error) {
+        return handleServiceError(
+            res,
+            error,
+            "No se pudo eliminar el usuario."
+        )
+    }
+}
 
-module.exports = {getUsuariosList, getUsuarioById, createUsuario, updateUsuario};
+
+module.exports = {getUsuariosList, getUsuarioById, createUsuario, updateUsuario, deleteUsuario};
